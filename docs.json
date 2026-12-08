@@ -57,7 +57,8 @@
               "directory-api/getting-started/rate-limiting",
               "directory-api/getting-started/deprecations",
               "directory-api/getting-started/pagination",
-              "directory-api/getting-started/search-and-filtering"
+              "directory-api/getting-started/search-and-filtering",
+              "directory-api/getting-started/student-placement-attendance"
             ]
           },
           {

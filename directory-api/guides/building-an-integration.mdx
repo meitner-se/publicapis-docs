@@ -105,6 +105,8 @@ The check is idempotent — if the placement already exists, skip the create. Us
 
 ### StudentPlacement
 
+`StudentPlacement` includes read-only HT and VT attendance totals. Create and PATCH ignore them. See [Student placement attendance](/directory-api/getting-started/student-placement-attendance) for how the terms, nightly refresh, and `null` versus `0` work.
+
 When a student is removed in your external system:
 
 - **Do not delete the `StudentPlacement` immediately!**  

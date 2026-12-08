@@ -1,0 +1,58 @@
+---
+title: 'Student placement attendance'
+description: 'How HT and VT attendance totals on StudentPlacement are calculated, when they refresh, and how to read null versus zero.'
+icon: 'calendar-check'
+---
+
+`StudentPlacement` exposes ten read-only attendance totals: five kinds of minutes for the autumn term (HT) and the same five for the spring term (VT).
+
+<Note>
+These fields currently always return `null`. Values will be populated in a later release.
+</Note>
+
+Create and PATCH ignore these fields. Sending them does not change the placement and does not return an error.
+
+Until values are populated, every attendance field is `null`, so Search treats them that way: `equals`, `notEquals`, range, `contains`, `notContains`, and `notNull` match no placements; `null` matches all placements. With `orCondition: true`, any `null` term makes the node match all placements; value terms match nothing, so a node made only of value terms matches no placements.
+
+## Terms
+
+| Suffix | Term | Swedish |
+|--------|------|---------|
+| `HT` | Autumn term | Hösttermin |
+| `VT` | Spring term | Vårtermin |
+
+Each kind is stored twice, once per term:
+
+- `attendanceMinutesHT` / `attendanceMinutesVT` — minutes the student was present
+- `absenceUnreportedMinutesHT` / `absenceUnreportedMinutesVT` — minutes of unreported absence
+- `absenceReportedMinutesHT` / `absenceReportedMinutesVT` — minutes of reported absence
+- `absencePartialUnreportedMinutesHT` / `absencePartialUnreportedMinutesVT` — minutes of partial unreported absence
+- `absencePartialReportedMinutesHT` / `absencePartialReportedMinutesVT` — minutes of partial reported absence
+
+## Nightly refresh
+
+The totals are recalculated overnight from lesson attendance reports. A GET during the school day returns last night's values, not live lesson-by-lesson updates.
+
+The ten fields on a placement are written in the same nightly run. After a run, either they are all still `null`, or the values that apply have been set together.
+
+## Null versus zero
+
+`null` is not the same as `0`. Treat `null` as unknown so you do not store "no absence". A field can be `null` for two reasons:
+
+- the total has **not been calculated yet**
+- the placement was **archived before attendance was split by term**, so the HT total is not available on its own and those minutes are already counted in VT
+
+Until values are populated, every attendance field is `null` and you cannot tell those two cases apart. After values exist, the API still does not mark which `null` is which. Clients must not infer pre-split status from HT `null` with VT set.
+
+## Placements archived before the term split
+
+Older archived placements were stored as a single total across the student's whole history at the school, with no date filter.
+
+For those rows, once values are populated:
+
+- the **VT** fields hold that combined total, so they also include HT minutes
+- the **HT** fields stay `null`
+
+There is no archive-date cutoff or extra marker on the placement. Clients must not infer pre-split status from HT `null` with VT set; pre-split rows cannot be detected from the API.
+
+Newer placements, and live placements after the split, keep HT and VT separate.
