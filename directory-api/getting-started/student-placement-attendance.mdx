@@ -6,7 +6,11 @@ icon: 'calendar-check'
 
 `StudentPlacement` exposes ten read-only attendance totals: five kinds of minutes for the autumn term (HT) and the same five for the spring term (VT).
 
-Create and PATCH ignore these fields. Sending them does not change the placement and does not return an error.
+<Note>
+These fields currently always return `null`. Values will be populated in a later release.
+</Note>
+
+Create and PATCH ignore these fields. Sending them does not change the placement and does not return an error. Search filters on them are accepted but ignored until values are populated.
 
 ## Terms
 
@@ -29,15 +33,22 @@ The totals are recalculated overnight from lesson attendance reports. A GET duri
 
 ## Null versus zero
 
-`null` means the total has not been calculated yet. It is not the same as `0`. Treat `null` as unknown so you do not store "no absence" for a student whose attendance has not been calculated.
+`null` is not the same as `0`. Treat `null` as unknown so you do not store "no absence". A field can be `null` for two reasons:
+
+- the total has **not been calculated yet**
+- the placement was **archived before attendance was split by term**, so the HT total is not available on its own and those minutes are already counted in VT
+
+Until values are populated, every attendance field is `null` and you cannot tell those two cases apart.
 
 ## Placements archived before the term split
 
 Older archived placements were stored as a single total across the student's whole history at the school, with no date filter.
 
-For those rows:
+For those rows, once values are populated:
 
 - the **VT** fields hold that combined total, so they also include HT minutes
-- the **HT** fields are `null`
+- the **HT** fields stay `null`
+
+That HT-null / VT-set pattern on an archived placement is how you recognize a pre-split row. There is no archive-date cutoff on the placement.
 
 Newer placements, and live placements after the split, keep HT and VT separate.

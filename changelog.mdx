@@ -14,9 +14,9 @@ rss: true
 
   - **HT** is the autumn term (hösttermin). **VT** is the spring term (vårtermin).
   - Totals are recalculated overnight from lesson attendance reports.
-  - `null` means the total has not been calculated yet, not that there were no minutes. Do not treat `null` as zero.
-  - Create and PATCH ignore these fields.
-  - For placements archived before attendance was split by term, the VT totals also include HT minutes and the HT fields are `null`.
+  - `null` means the total has not been calculated yet, or — for HT on a placement archived before the term split — that those minutes are already counted in VT. Do not treat `null` as zero.
+  - Create and PATCH ignore these fields. Search filters on them are accepted but ignored until values are populated.
+  - For placements archived before attendance was split by term, the VT totals also include HT minutes and the HT fields stay `null`. After values are populated, that HT-null / VT-set pattern on an archived placement is how you recognize a pre-split row.
 
   The fields currently always return `null`. Values will be populated in a later release. See [Student placement attendance](/directory-api/getting-started/student-placement-attendance) for the full contract.
 </Update>
