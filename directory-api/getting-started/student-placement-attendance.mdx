@@ -53,6 +53,6 @@ For those rows, once values are populated:
 - the **VT** fields hold that combined total, so they also include HT minutes
 - the **HT** fields stay `null`
 
-There is no archive-date cutoff or extra marker on the placement. After values are populated, those rows look like HT `null` and VT set.
+HT and VT are written in the same nightly run, so after values are populated an archived placement with HT `null` and VT set is a pre-split row. There is no archive-date cutoff or extra marker on the placement.
 
 Newer placements, and live placements after the split, keep HT and VT separate.
