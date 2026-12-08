@@ -12,7 +12,7 @@ These fields currently always return `null`. Values will be populated in a later
 
 Create and PATCH ignore these fields. Sending them does not change the placement and does not return an error.
 
-Until values are populated, every attendance field is `null`, so Search treats them that way: `equals`, `notEquals`, range, `contains`, `notContains`, and `notNull` match no placements; `null` matches all placements. Combined with `orCondition: true`, a `null` term matches the whole node; a value term is dropped unless it is the only term.
+Until values are populated, every attendance field is `null`, so Search treats them that way: `equals`, `notEquals`, range, `contains`, `notContains`, and `notNull` match no placements; `null` matches all placements. With `orCondition: true`, any `null` term makes the node match all placements; value terms match nothing, so a node made only of value terms matches no placements.
 
 ## Terms
 
