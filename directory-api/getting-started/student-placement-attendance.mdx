@@ -12,7 +12,7 @@ These fields currently always return `null`. Values will be populated in a later
 
 Create and PATCH ignore these fields. Sending them does not change the placement and does not return an error.
 
-Until values are populated, every attendance field is `null`, so Search treats them that way: equals, range, and contains match no placements; `null: true` matches all placements; `notNull` matches none.
+Until values are populated, every attendance field is `null`, so Search treats them that way: `equals`, `notEquals`, range, `contains`, and `notContains` match no placements; `null` matches all placements; `notNull` matches none. Combined with `orCondition: true`, a `null` term matches the whole node and a value term is ignored.
 
 ## Terms
 
@@ -53,6 +53,6 @@ For those rows, once values are populated:
 - the **VT** fields hold that combined total, so they also include HT minutes
 - the **HT** fields stay `null`
 
-Because HT and VT are written together, HT remaining `null` while VT is a number is only this pre-split archived case. A student who attended only in VT has HT `0`, not `null`. There is no archive-date cutoff on the placement.
+There is no archive-date cutoff or extra marker on the placement. After values are populated, those rows look like HT `null` and VT set.
 
 Newer placements, and live placements after the split, keep HT and VT separate.
