@@ -7,6 +7,20 @@ rss: true
 
 {/* New changelog entries go at the top (newest first). */}
 
+<Update label="December 2026" tags={["DirectoryAPI"]}>
+  ### New: attendance totals on `StudentPlacement`
+
+  `StudentPlacement` now includes ten read-only attendance fields — HT and VT × five kinds of minutes (presence, unreported absence, reported absence, partial unreported absence, and partial reported absence).
+
+  - **HT** is the autumn term (hösttermin). **VT** is the spring term (vårtermin).
+  - Totals are recalculated overnight from lesson attendance reports.
+  - `null` means the total has not been calculated yet, not that there were no minutes. Do not treat `null` as zero.
+  - Create and PATCH ignore these fields.
+  - For placements archived before attendance was split by term, the VT totals also include HT minutes and the HT fields are `null`.
+
+  The fields currently always return `null`. Values will be populated in a later release. See [Student placement attendance](/directory-api/getting-started/student-placement-attendance) for the full contract.
+</Update>
+
 <Update label="April 2026" tags={["DirectoryAPI", "Authentication"]}>
   ### New: OAuth 2.0 authentication
 
