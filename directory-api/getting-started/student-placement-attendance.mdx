@@ -42,7 +42,7 @@ The ten fields on a placement are written in the same nightly run. After a run, 
 - the total has **not been calculated yet**
 - the placement was **archived before attendance was split by term**, so the HT total is not available on its own and those minutes are already counted in VT
 
-Until values are populated, every attendance field is `null` and you cannot tell those two cases apart.
+Until values are populated, every attendance field is `null` and you cannot tell those two cases apart. After values exist, the API still does not mark which `null` is which: HT `null` with VT set is not a unique detector of a pre-split row.
 
 ## Placements archived before the term split
 
@@ -53,6 +53,6 @@ For those rows, once values are populated:
 - the **VT** fields hold that combined total, so they also include HT minutes
 - the **HT** fields stay `null`
 
-There is no archive-date cutoff or extra marker on the placement.
+There is no archive-date cutoff or extra marker on the placement. Pre-split rows cannot be detected from the API.
 
 Newer placements, and live placements after the split, keep HT and VT separate.
