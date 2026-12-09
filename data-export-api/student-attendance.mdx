@@ -40,7 +40,7 @@ Live students stay `null` until their first overnight snapshot after attendance 
 - the total has **not been calculated yet**
 - the student was **archived before attendance was split by term**, so the HT total is not available on its own and those minutes are already counted in VT
 
-On a post-split snapshot, a term with no minutes is `0`, not `null`. HT `null` with VT set is how pre-split rows look after they have values, but the API has no pre-split marker. A row that is still all `null` might be live or pre-split, so do not treat HT `null` with VT set as a detector.
+On a post-split snapshot, a term with no minutes is `0`, not `null`. HT `null` with VT set only occurs on pre-split rows, but not every pre-split row shows it: a pre-split row that is still all `null` looks the same as a live row awaiting its first snapshot. The API has no pre-split marker, so you cannot identify every pre-split row.
 
 ## Students archived before the term split
 
@@ -51,6 +51,6 @@ For those rows:
 - the **VT** fields hold that combined all-time total, so they include HT minutes and every school year at the school
 - the **HT** fields stay `null`
 
-There is no archive-date cutoff or extra marker on the student. Clients must not infer pre-split status from HT `null` with VT set. A row that is still all `null` might be live or pre-split, so pre-split rows cannot be detected from the API.
+There is no archive-date cutoff or extra marker on the student. HT `null` with VT set only occurs on pre-split rows, but a pre-split row that is still all `null` looks the same as a live row awaiting its first snapshot, so you cannot identify every pre-split row.
 
 Newer students, and live students after the split, keep HT and VT separate. Those HT and VT totals are still all-time at the school.
