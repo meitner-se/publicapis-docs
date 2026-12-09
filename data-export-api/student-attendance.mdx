@@ -1,0 +1,52 @@
+---
+title: 'Student attendance'
+description: 'How HT and VT attendance totals on the Student export are calculated, when they refresh, and how to read null versus zero.'
+icon: 'calendar-check'
+---
+
+The Student export exposes ten attendance totals: five kinds of minutes for the autumn term (HT) and the same five for the spring term (VT). They are added alongside the existing student fields, so current integrations keep working.
+
+## Terms
+
+| Suffix | Term | Swedish |
+|--------|------|---------|
+| `HT` | Autumn term | Hösttermin |
+| `VT` | Spring term | Vårtermin |
+
+Each kind is stored twice, once per term:
+
+- `attendanceMinutesHT` / `attendanceMinutesVT` — minutes the student was present
+- `absenceUnreportedMinutesHT` / `absenceUnreportedMinutesVT` — minutes of unreported absence
+- `absenceReportedMinutesHT` / `absenceReportedMinutesVT` — minutes of reported absence
+- `absencePartialUnreportedMinutesHT` / `absencePartialUnreportedMinutesVT` — minutes of partial unreported absence
+- `absencePartialReportedMinutesHT` / `absencePartialReportedMinutesVT` — minutes of partial reported absence
+
+## Nightly refresh
+
+The totals are recalculated overnight from lesson attendance reports. An export during the school day returns last night's values, not live lesson-by-lesson updates.
+
+The ten fields on a student row are written in the same nightly run. After a run, either they are all still `null`, or the values that apply have been set together.
+
+Live students stay `null` until their first overnight snapshot after attendance was split by term.
+
+## Null versus zero
+
+`null` is not the same as `0`. Treat `null` as unknown so you do not store "no absence". A field can be `null` for two reasons:
+
+- the total has **not been calculated yet**
+- the student was **archived before attendance was split by term**, so the HT total is not available on its own and those minutes are already counted in VT
+
+The API does not mark which `null` is which. Clients must not infer pre-split status from HT `null` with VT set.
+
+## Students archived before the term split
+
+Older archived students were stored as a single total across the student's whole history at the school, with no date filter.
+
+For those rows:
+
+- the **VT** fields hold that combined total, so they also include HT minutes
+- the **HT** fields stay `null`
+
+There is no archive-date cutoff or extra marker on the student. Clients must not infer pre-split status from HT `null` with VT set; pre-split rows cannot be detected from the API.
+
+Newer students, and live students after the split, keep HT and VT separate.

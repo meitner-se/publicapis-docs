@@ -33,7 +33,8 @@
           {
             "group": "Getting started",
             "pages": [
-              "data-export-api/introduction"
+              "data-export-api/introduction",
+              "data-export-api/student-attendance"
             ]
           },
           {
